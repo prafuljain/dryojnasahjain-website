@@ -1,0 +1,89 @@
+# dryojnasahjain.me
+
+Website of Dr. Yojna Sah Jain — author, poetess, speaker.
+
+This repo is a static copy of the former WordPress site (hosted on EasyWP until Dec 2026), served for free by **GitHub Pages** from the `gh-pages` branch.
+
+## How it works
+
+| Part | What | Cost |
+|---|---|---|
+| Hosting | GitHub Pages, public repo, branch `gh-pages`, root `/` | Free |
+| Domain | `dryojnasahjain.me`, registered and DNS at GoDaddy | Domain renewal only |
+| HTTPS | Certificate issued automatically by GitHub Pages | Free |
+| Contact forms | [Web3Forms](https://web3forms.com), see [Contact form](#contact-form) | Free (250 messages/month) |
+
+GitHub Pages limits (soft): 1 GB site size (currently ~25 MB), 100 GB bandwidth/month.
+
+## Site structure
+
+| URL | File | Old WordPress URL |
+|---|---|---|
+| `/` | `index.html` | `/?page_id=11` |
+| `/about/` | `about/index.html` | `/?page_id=252` |
+| `/books/` | `books/index.html` | `/?page_id=189` |
+| `/gallery/` | `gallery/index.html` | `/?page_id=285` |
+| `/speaking/` | `speaking/index.html` | `/?page_id=257` |
+| `/podcast/` | `podcast/index.html` | `/?page_id=267` |
+| `/poetry/` | `poetry/index.html` | `/?page_id=438` |
+| `/home1/` | `home1/index.html` | `/?page_id=227` (old draft, still linked from home) |
+| `/pp/` | `pp/index.html` | `/?page_id=372` (old draft, still linked from home) |
+
+- Images: `wp-content/uploads/` (all WebP, max 2560 px, metadata stripped).
+- Theme/plugin CSS and JS: `wp-content/themes/`, `wp-content/plugins/`, `wp-includes/` (copied from WordPress, don't edit).
+- `CNAME`: tells GitHub Pages the custom domain. Don't delete.
+- `.nojekyll`: stops GitHub from processing the files. Don't delete.
+- `favicon.ico`: the pink "YJ" icon.
+- Old `?page_id=N` links are redirected to the new URLs by a small script at the top of `index.html`.
+
+## Editing the site
+
+1. Edit the page's `index.html` (text is plain HTML inside the Elementor markup).
+2. New images: convert to WebP first, e.g. `cwebp -q 80 -metadata none photo.jpg -o photo.webp`, and put them in `wp-content/uploads/<year>/<month>/`.
+3. Commit and push to `gh-pages`. GitHub Pages redeploys in about a minute.
+
+Preview locally before pushing:
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+# open http://localhost:8765
+```
+
+Small text fixes can also be made directly in the GitHub web editor.
+
+## Contact form
+
+The contact forms (Home, Gallery, Poetry, Podcast, Speaking) are handled by `assets/contact.js`, which sends messages to Web3Forms. Web3Forms emails them to the inbox registered with the access key.
+
+- The access key in `assets/contact.js` is public by design: it can only send to that one inbox.
+- Web3Forms only accepts submissions from real browsers; `curl` and headless browsers are blocked (free plan). Test by hand in a normal browser.
+- To change the receiving inbox, create a new form in the Web3Forms dashboard and replace the key.
+
+## Backups
+
+The full EasyWP backup (WordPress files + database, Dec 16, 2026) is kept **offline by the site owner, not in this repo**. It contains `wp-config.php` with database credentials, so it must never be committed here.
+
+## Go-live checklist
+
+- [x] Static snapshot of all 9 pages + assets
+- [x] Images converted to WebP (241 MB → 16 MB)
+- [x] Favicon
+- [x] Contact forms working via Web3Forms (tested end to end, Dec 16, 2026)
+- [x] Placeholder contact details (fake email/phone) removed from Speaking and home1
+- [x] Redirect old `?page_id=` links to new URLs
+- [x] EasyWP backup downloaded
+- [ ] Copy EasyWP backup to a second location (cloud drive or external disk)
+- [ ] Remove old commits containing original photos with GPS metadata (delete + recreate repo)
+- [ ] GoDaddy DNS: `@` → four `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → `CNAME prafuljain.github.io` (delete the old `A` records for `@` and `www` first)
+- [ ] Turn on **Enforce HTTPS** in repo Settings → Pages (after DNS switch and certificate issued)
+- [ ] Check every page on `https://dryojnasahjain.me` on phone and laptop
+- [ ] Turn off EasyWP auto-renew, then cancel EasyWP (target: by Dec 22, 2026)
+- [ ] Web3Forms: restrict the form to domain `dryojnasahjain.me`
+
+## Backlog
+
+- [ ] **Add correct contact details** to the Speaking page (and home1) — the old "Contact Information" block had a placeholder email and a dummy phone number, so it was removed. Add real details, or a link to the contact form.
+- [ ] Decide whether to keep the draft pages `/home1/` and `/pp/` (linked from home) or remove them.
+- [ ] Higher-resolution icon for phone home screens (`apple-touch-icon`, 180×180) if a larger logo exists.
+- [ ] Archive the old, unused Next.js template repo (`dryojnasahjain/dryojnawebsite`).
+- [ ] Optional: register the site in Google Search Console so Google picks up the new URLs faster.
