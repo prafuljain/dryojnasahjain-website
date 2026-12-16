@@ -74,13 +74,16 @@ The full EasyWP backup (WordPress files + database, Dec 16, 2026) is kept **offl
 - [x] EasyWP backup downloaded
 - [ ] Copy EasyWP backup to a second location (cloud drive or external disk)
 - [x] Remove old commits containing original photos with GPS metadata (repo recreated Dec 16, 2026)
-- [ ] GoDaddy DNS: `@` → four `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → `CNAME prafuljain.github.io` (delete the old `A` records for `@` and `www` first)
-- [ ] Turn on **Enforce HTTPS** in repo Settings → Pages (after DNS switch and certificate issued)
-- [ ] Check every page on `https://dryojnasahjain.me` on phone and laptop
+- [x] GoDaddy DNS (done Dec 16, 2026): `@` → four `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → `CNAME prafuljain.github.io` (delete the old `A` records for `@` and `www` first)
+- [x] **Enforce HTTPS** on (certificate auto-renewed by GitHub; first one valid to Mar 16, 2027)
+- [x] All pages load over `https://dryojnasahjain.me` (checked Dec 16, 2026)
+- [ ] Check every page on a phone
 - [ ] Turn off EasyWP auto-renew, then cancel EasyWP (target: by Dec 22, 2026)
 - [ ] Web3Forms: restrict the form to domain `dryojnasahjain.me`
 
 ## Backlog
+
+- [ ] GitHub settings → Emails: turn on "Keep my email addresses private" so commits GitHub makes itself (e.g. changing the custom domain) don't show a personal email.
 
 - [ ] **Add correct contact details** to the Speaking page (and home1) — the old "Contact Information" block had a placeholder email and a dummy phone number, so it was removed. Add real details, or a link to the contact form.
 - [ ] Decide whether to keep the draft pages `/home1/` and `/pp/` (linked from home) or remove them.
