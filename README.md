@@ -73,7 +73,7 @@ The full EasyWP backup (WordPress files + database, Dec 16, 2026) is kept **offl
 - [x] Redirect old `?page_id=` links to new URLs
 - [x] EasyWP backup downloaded
 - [ ] Copy EasyWP backup to a second location (cloud drive or external disk)
-- [ ] Remove old commits containing original photos with GPS metadata (delete + recreate repo)
+- [x] Remove old commits containing original photos with GPS metadata (repo recreated Dec 16, 2026)
 - [ ] GoDaddy DNS: `@` → four `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → `CNAME prafuljain.github.io` (delete the old `A` records for `@` and `www` first)
 - [ ] Turn on **Enforce HTTPS** in repo Settings → Pages (after DNS switch and certificate issued)
 - [ ] Check every page on `https://dryojnasahjain.me` on phone and laptop
