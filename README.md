@@ -62,7 +62,7 @@ A plain-HTML copy of the Lovable app at `speaker.dryojnasahjain.me`, rebuilt fro
 - `speaker/speaker.css`: the app's compiled Tailwind stylesheet (only contains classes the page already used — a new Tailwind class will not work unless it's already in this file).
 - `speaker/speaker.js`: header style on scroll, mobile menu, Privacy/Terms panels, contact form (Web3Forms, same key as the main site).
 - `speaker/img/`: all images, downloaded from Lovable and GoHighLevel's CDN and converted to WebP.
-- The intro video is a Google Drive embed.
+- The intro video is the YouTube "Speaker Reel V2" (channel @Dr.YojnaJain), embedded via `youtube-nocookie.com`. To change it, replace the video ID `CJtdhtaBSeU` in `speaker/index.html`.
 
 ## Contact form
 
@@ -100,7 +100,7 @@ The full EasyWP backup (WordPress files + database, Dec 16, 2026) is kept **offl
 - [ ] GitHub settings → Emails: turn on "Keep my email addresses private" so commits GitHub makes itself (e.g. changing the custom domain) don't show a personal email.
 
 - [ ] **Speaker page go-live:** test `/speaker/`, then (1) point the Speaking page's "Book a Speaking Engagement" button from `https://speaker.dryojnasahjain.me/` to `/speaker/`, (2) in GoDaddy, forward `speaker.dryojnasahjain.me` to `https://dryojnasahjain.me/speaker/` (remove its `A` record to Lovable, `185.158.133.1`), (3) cancel the Lovable plan if paid.
-- [ ] **Speaker intro video is not public:** the Google Drive video asks visitors to sign in to Google (also on the original Lovable site). In Google Drive set the file to "Anyone with the link → Viewer", or upload it to YouTube and swap the embed.
+- [x] Speaker intro video moved from a private Google Drive file to YouTube (Dec 17, 2026).
 - [ ] **Add correct contact details** to the Speaking page (and home1) — the old "Contact Information" block had a placeholder email and a dummy phone number, so it was removed. Add real details, or a link to the contact form. The speaker page already has real ones (phone, LinkedIn, email) that could be reused.
 - [ ] Decide whether to delete the unlinked draft pages `/home1/` and `/podcast/` (old WordPress drafts; `/pp/` is the real Podcast page and must stay).
 - [ ] Higher-resolution icon for phone home screens (`apple-touch-icon`, 180×180) if a larger logo exists.
