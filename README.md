@@ -24,16 +24,18 @@ GitHub Pages limits (soft): 1 GB site size (currently ~25 MB), 100 GB bandwidth/
 | `/books/` | `books/index.html` | `/?page_id=189` |
 | `/gallery/` | `gallery/index.html` | `/?page_id=285` |
 | `/speaking/` | `speaking/index.html` | `/?page_id=257` |
-| `/podcast/` | `podcast/index.html` | `/?page_id=267` |
+| `/pp/` | `pp/index.html` | `/?page_id=372` — **the real Podcast page** (menu "Podcast" links here) |
 | `/poetry/` | `poetry/index.html` | `/?page_id=438` |
-| `/home1/` | `home1/index.html` | `/?page_id=227` (old draft, still linked from home) |
-| `/pp/` | `pp/index.html` | `/?page_id=372` (old draft, still linked from home) |
+| `/home1/` | `home1/index.html` | `/?page_id=227` — old draft, not linked anywhere |
+| `/podcast/` | `podcast/index.html` | `/?page_id=267` — old draft Podcast page, not linked anywhere |
 
 - Images: `wp-content/uploads/` (all WebP, max 2560 px, metadata stripped).
 - Theme/plugin CSS and JS: `wp-content/themes/`, `wp-content/plugins/`, `wp-includes/` (copied from WordPress, don't edit).
 - `CNAME`: tells GitHub Pages the custom domain. Don't delete.
 - `.nojekyll`: stops GitHub from processing the files. Don't delete.
 - `favicon.ico`: the pink "YJ" icon.
+- `assets/site.css`: our own CSS fixes on top of the theme (loaded on every page).
+- Menus: each page has the menu twice (desktop `ul#ast-hf-menu-1` and the mobile menu). Change both when editing the menu.
 - Old `?page_id=N` links are redirected to the new URLs by a small script at the top of `index.html`.
 
 ## Editing the site
@@ -71,6 +73,7 @@ The full EasyWP backup (WordPress files + database, Dec 16, 2026) is kept **offl
 - [x] Contact forms working via Web3Forms (tested end to end, Dec 16, 2026)
 - [x] Placeholder contact details (fake email/phone) removed from Speaking and home1
 - [x] Redirect old `?page_id=` links to new URLs
+- [x] Mobile menu: fixed "Gallary" typo, menu now matches desktop (drafts removed), menu no longer covered by the slider dots
 - [x] EasyWP backup downloaded
 - [ ] Copy EasyWP backup to a second location (cloud drive or external disk)
 - [x] Remove old commits containing original photos with GPS metadata (repo recreated Dec 16, 2026)
@@ -86,7 +89,7 @@ The full EasyWP backup (WordPress files + database, Dec 16, 2026) is kept **offl
 - [ ] GitHub settings → Emails: turn on "Keep my email addresses private" so commits GitHub makes itself (e.g. changing the custom domain) don't show a personal email.
 
 - [ ] **Add correct contact details** to the Speaking page (and home1) — the old "Contact Information" block had a placeholder email and a dummy phone number, so it was removed. Add real details, or a link to the contact form.
-- [ ] Decide whether to keep the draft pages `/home1/` and `/pp/` (linked from home) or remove them.
+- [ ] Decide whether to delete the unlinked draft pages `/home1/` and `/podcast/` (old WordPress drafts; `/pp/` is the real Podcast page and must stay).
 - [ ] Higher-resolution icon for phone home screens (`apple-touch-icon`, 180×180) if a larger logo exists.
 - [ ] Archive the old, unused Next.js template repo (`dryojnasahjain/dryojnawebsite`).
 - [ ] Optional: register the site in Google Search Console so Google picks up the new URLs faster.

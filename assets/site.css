@@ -1,0 +1,5 @@
+/* Site-specific fixes on top of the WordPress theme CSS. */
+
+/* Keep the header (and the mobile dropdown menu inside it) above the homepage
+   slider's navigation dots (#pp-nav, z-index 100). The theme sets 99. */
+#masthead { z-index: 1000; }
