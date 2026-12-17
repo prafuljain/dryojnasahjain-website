@@ -60,7 +60,7 @@ A plain-HTML copy of the Lovable app at `speaker.dryojnasahjain.me`, rebuilt fro
 
 - `speaker/index.html`: the page. Text is plain HTML; styling uses the app's compiled Tailwind CSS classes.
 - `speaker/speaker.css`: the app's compiled Tailwind stylesheet (only contains classes the page already used — a new Tailwind class will not work unless it's already in this file).
-- `speaker/speaker.js`: header style on scroll, mobile menu, Privacy/Terms panels, contact form (Web3Forms, same key as the main site).
+- `speaker/speaker.js`: header style on scroll, mobile menu, Privacy/Terms panels, contact form (Web3Forms, same key as the main site); tested end to end Dec 17, 2026.
 - `speaker/img/`: all images, downloaded from Lovable and GoHighLevel's CDN and converted to WebP.
 - The intro video is the YouTube "Speaker Reel V2" (channel @Dr.YojnaJain), embedded via `youtube-nocookie.com`. To change it, replace the video ID `CJtdhtaBSeU` in `speaker/index.html`.
 
