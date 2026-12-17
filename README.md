@@ -99,7 +99,13 @@ The full EasyWP backup (WordPress files + database, Dec 16, 2026) is kept **offl
 
 - [ ] GitHub settings → Emails: turn on "Keep my email addresses private" so commits GitHub makes itself (e.g. changing the custom domain) don't show a personal email.
 
-- [ ] **Speaker page go-live:** test `/speaker/`, then (1) point the Speaking page's "Book a Speaking Engagement" button from `https://speaker.dryojnasahjain.me/` to `/speaker/`, (2) in GoDaddy, forward `speaker.dryojnasahjain.me` to `https://dryojnasahjain.me/speaker/` (remove its `A` record to Lovable, `185.158.133.1`), (3) cancel the Lovable plan if paid.
+- [ ] **Speaker page go-live** (`/speaker/` is tested: layout, mobile menu, YouTube video, contact form — Dec 17, 2026). Plan (option A, chosen over GoDaddy forwarding because that has no reliable HTTPS):
+  - [ ] Create public repo `prafuljain/speaker-redirect`: one-page redirect to `https://dryojnasahjain.me/speaker/` (keeping `#contact`-style links), `CNAME` = `speaker.dryojnasahjain.me`, GitHub Pages on.
+  - [ ] GoDaddy DNS: delete the `A` record `speaker` → `185.158.133.1` (Lovable); add `CNAME` `speaker` → `prafuljain.github.io`.
+  - [ ] After DNS switches: check the redirect, turn on Enforce HTTPS for the redirect repo.
+  - [ ] Point the Speaking page's "Book a Speaking Engagement" button from `https://speaker.dryojnasahjain.me/` to `/speaker/`.
+  - [ ] Link `/speaker/` from the main site (e.g. menu or Speaking page) if wanted.
+  - [ ] Lovable: remove the custom domain from the project, then cancel the plan if paid.
 - [x] Speaker intro video moved from a private Google Drive file to YouTube (Dec 17, 2026).
 - [ ] **Add correct contact details** to the Speaking page (and home1) — the old "Contact Information" block had a placeholder email and a dummy phone number, so it was removed. Add real details, or a link to the contact form. The speaker page already has real ones (phone, LinkedIn, email) that could be reused.
 - [ ] Decide whether to delete the unlinked draft pages `/home1/` and `/podcast/` (old WordPress drafts; `/pp/` is the real Podcast page and must stay).
